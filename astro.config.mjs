@@ -48,7 +48,7 @@ export default defineConfig({
   // Required for absolute canonical / og:url. Without it Astro falls back to the
   // dev origin and every page ships `http://localhost:4321/...` in production.
   // On Vercel, set SITE_URL to your deployment domain (e.g. https://<app>.vercel.app).
-  site: process.env.SITE_URL ?? 'https://www.infragistics.com',
+  site: process.env.SITE_URL ?? 'https://keystatic-test-blogs.vercel.app',
   // Behind Vercel's proxy, Astro receives the request with an internal host and,
   // for security, ignores the `x-forwarded-host` header unless the host is listed
   // here. Without this, `request.url` resolves to `https://localhost`, and
