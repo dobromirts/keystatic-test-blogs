@@ -49,6 +49,18 @@ export default defineConfig({
   // dev origin and every page ships `http://localhost:4321/...` in production.
   // On Vercel, set SITE_URL to your deployment domain (e.g. https://<app>.vercel.app).
   site: process.env.SITE_URL ?? 'https://www.infragistics.com',
+  // Behind Vercel's proxy, Astro receives the request with an internal host and,
+  // for security, ignores the `x-forwarded-host` header unless the host is listed
+  // here. Without this, `request.url` resolves to `https://localhost`, and
+  // Keystatic builds a GitHub OAuth `redirect_uri` of
+  // `https://localhost/api/keystatic/github/oauth/callback` — which the GitHub
+  // App rejects ("redirect_uri is not associated with this application").
+  // Trusting the deployment host makes the origin (and thus redirect_uri) correct.
+  security: {
+    allowedDomains: [
+      { hostname: 'keystatic-test-blogs.vercel.app', protocol: 'https' },
+    ],
+  },
   integrations: [uploadsManifest(), mdx(), react(), keystatic()],
   adapter: vercel(),
   vite: {
