@@ -1,18 +1,21 @@
 ---
 title: Building docs with Ignite UI Web Components
-description: A demo post authored through the CMS, mixing custom components and Ignite UI web components.
+description: >-
+  A demo post authored through the CMS, mixing custom components and Ignite UI
+  web components.
 publishDate: 2026-07-20
 draft: false
+section: Uncategorized
+tags: []
+relatedPosts: []
 seo:
   title: Building docs with Ignite UI
   description: Demo of custom MDX components and Ignite UI web components in a CMS.
-  ogImage: ''
   noindex: false
+  release:
+    discriminant: false
 ---
-
-Welcome! This post mixes prose with **custom components** inserted from the CMS —
-no raw MDX required. Every component below also has a live preview in the
-Keystatic block editor.
+Welcome! This post mixes prose with **custom components** inserted from the CMS — no raw MDX required. Every component below also has a live preview in the Keystatic block edit
 
 <AuthorCard name="Jane Doe" role="Developer Advocate" shape="circle" tags="Web Components, Docs">
   Writes about component libraries and design systems.
@@ -29,22 +32,21 @@ Feature flags read nicely as chips too — <Chip label="Beta" variant="warning" 
   This paragraph only shows for the **Web Components** platform (set in `src/middleware.ts`).
 </PlatformBlock>
 
-<Divider type="solid" />
+<Divider type="solid" middle={false} />
 
 ## Ignite UI Web Components
 
 <IgcRating label="Developer happiness" value={4} max={5} />
-
-<ProgressMeter label="Component coverage" value={82} max={100} type="linear" variant="success" striped={false} />
 
 <ProductCard heading="Ignite UI" subtitle="90+ Web Components" cta="Get started" href="https://www.infragistics.com/products/ignite-ui-web-components">
   Build fast, data-rich apps with the Ignite UI web components library.
 </ProductCard>
 
 <Tabs alignment="start">
-  <Tab label="Install" selected={true}>
+  <Tab label="Install" selected>
     Run `npm install igniteui-webcomponents` and register the elements you need.
   </Tab>
+
   <Tab label="Theme" selected={false}>
     Import one of the theme stylesheets from `igniteui-webcomponents/themes`.
   </Tab>
@@ -60,7 +62,7 @@ Feature flags read nicely as chips too — <Chip label="Beta" variant="warning" 
   Each wrapper calls `defineComponents(...)` in a client-side script, so nothing runs during SSR.
 </Faq>
 
-<Divider type="dashed" middle={true} />
+<Divider type="dashed" middle />
 
 ## Live sample
 
