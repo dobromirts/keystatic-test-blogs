@@ -1,0 +1,88 @@
+---
+title: Bento layout example
+description: A worked example of the Bento, Grid and Columns layout blocks.
+publishDate: 2026-07-23
+draft: false
+author: Infragistics
+section: Uncategorized
+tags:
+  - layout
+  - bento
+relatedPosts: []
+seo:
+  noindex: false
+  release:
+    discriminant: false
+---
+## Bento
+
+A 4-column bento. The first tile is a **feature** tile spanning 2 columns and 2
+rows; the rest are single cells. On a narrow viewport every span collapses.
+
+<Bento columns="4" gap="md">
+  <BentoItem colSpan="2" rowSpan="2" feature>
+    ### Ignite UI
+
+    The complete UI toolkit — grids, charts, and 100+ components across Angular,
+    React, Web Components and Blazor.
+  </BentoItem>
+
+  <BentoItem colSpan="1" rowSpan="1" feature={false}>
+    ### Grids
+
+    High-performance data grids.
+  </BentoItem>
+
+  <BentoItem colSpan="1" rowSpan="1" feature={false}>
+    ### Charts
+
+    60+ chart types.
+  </BentoItem>
+
+  <BentoItem colSpan="2" rowSpan="1" feature={false}>
+    ### App Builder
+
+    Design-to-code, low-code app development.
+  </BentoItem>
+</Bento>
+
+## Grid
+
+Strictly equal cells — use this when every tile is the same weight.
+
+<Grid columns="3" gap="md" variant="card">
+  <GridCell>
+    ### Fast
+
+    Static-first output.
+
+    <Figure source={{"discriminant":"existing","value":"/uploads/dwad/pack-sdk-backend-project.png"}} size="large" align="center" />
+  </GridCell>
+
+  <GridCell>
+    ### Themeable
+
+    Bootstrap, Material, Fluent, Indigo.
+  </GridCell>
+
+  <GridCell>
+    ### Accessible
+
+    WAI-ARIA compliant components.
+  </GridCell>
+</Grid>
+
+## Columns
+
+A fixed ratio for editorial side-by-side prose.
+
+<Columns layout="67-33" align="start" gap="md">
+  <Column>
+    The wide column holds the main narrative — a paragraph or two of body copy
+    that carries the argument, with the narrow column beside it for a note.
+  </Column>
+
+  <Column>
+    A sidebar aside: a stat, a pull quote, or a short callout.
+  </Column>
+</Columns>

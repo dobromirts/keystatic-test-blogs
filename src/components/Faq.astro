@@ -1,0 +1,21 @@
+---
+/** Collapsible Q&A block backed by `igc-expansion-panel` (igniteui-webcomponents). */
+interface Props {
+  question?: string;
+  hint?: string;
+  open?: boolean;
+}
+
+const { question = '', hint = '', open = false } = Astro.props;
+---
+
+<igc-expansion-panel class="igd-faq" open={open ? '' : undefined}>
+  <span slot="title">{question}</span>
+  {hint && <span slot="subtitle">{hint}</span>}
+  <div class="igd-faq__content"><slot /></div>
+</igc-expansion-panel>
+
+<script>
+  import { defineComponents, IgcExpansionPanelComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcExpansionPanelComponent);
+</script>

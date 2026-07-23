@@ -1,0 +1,342 @@
+/*
+ * Styles for the live component previews rendered inside the Keystatic editor.
+ *
+ * Loaded as a raw string (see igc-runtime.ts) and injected into <head> only in
+ * the browser, so nothing here ever reaches the SSR side of the Keystatic API
+ * route. Everything is scoped under `.igc-preview` so it cannot leak into the
+ * Admin UI chrome.
+ *
+ * Values mirror the `--igd-*` design tokens shipped in
+ * igniteui-astro-components/styles/theme.scss, using the same light palette the
+ * site sets in src/styles/global.css — KEEP THE TWO IN SYNC, that is what makes
+ * a preview look identical to the published page. Note this deliberately does
+ * NOT follow Keystatic's own light/dark toggle: the preview shows what gets
+ * published, not what the Admin UI chrome is set to.
+ */
+
+.igc-preview {
+  --igd-preview-text: #111827;
+  --igd-preview-code-bg: #eceef2;
+  --igd-updated-bg: #eaf6fe;
+  --igd-updated-color: #1151c1;
+  --igd-updated-border: #bae2f5;
+
+  --igd-new-bg: #eafef6;
+  --igd-new-color: #018450;
+  --igd-new-border: #baf5d7;
+
+  --igd-preview-bg: #fef5ea;
+  --igd-preview-color: #af390a;
+  --igd-preview-border: #f5c8ba;
+
+  --igd-premium-bg: #f5eafe;
+  --igd-premium-color: #8438ff;
+  --igd-premium-border: #8438ff;
+
+  --igd-opensource-bg: #ececec;
+  --igd-opensource-color: #535353;
+  --igd-opensource-border: #cacaca;
+
+  --igd-aside-info-bg: #e8f1fd;
+  --igd-aside-info-border: #0f5bb8;
+  --igd-aside-info-title: #0f5bb8;
+  --igd-aside-info-content: #123a70;
+
+  --igd-aside-warning-bg: #fdf1e3;
+  --igd-aside-warning-border: #b45309;
+  --igd-aside-warning-title: #b45309;
+  --igd-aside-warning-content: #7c3d08;
+
+  --igd-aside-note-bg: #f1f2f4;
+  --igd-aside-note-border: #4b5563;
+  --igd-aside-note-title: #374151;
+  --igd-aside-note-content: #1f2937;
+
+  --igd-preview-muted: #6b7280;
+  --igd-preview-border-color: #d5d7dd;
+  --igd-preview-surface: #f7f8fa;
+
+  color: var(--igd-preview-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.55;
+  /* The theme's Titillium Web is not bundled here — inherit the Admin UI font
+     so previewed components match the surrounding editor. */
+  --ig-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Placeholder shown for the moment before the custom elements are defined. */
+.igc-preview--loading {
+  min-height: 2rem;
+  border-radius: 6px;
+  background: var(--igd-preview-surface);
+  border: 1px dashed var(--igd-preview-border-color);
+  color: var(--igd-preview-muted);
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* A labelled frame used by previews whose real output depends on build-time
+   context the editor does not have (PlatformBlock, Sample, ApiRef). */
+.igc-preview__frame {
+  border: 1px solid var(--igd-preview-border-color);
+  border-radius: 6px;
+  background: var(--igd-preview-surface);
+  padding: 0.75rem 0.9rem;
+}
+
+.igc-preview__tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--igd-preview-muted);
+  margin-bottom: 0.4rem;
+}
+
+/* --- Badge (igc-badge) ---------------------------------------------------- */
+.igc-preview .igd-badge {
+  --border-radius: 4px;
+  --elevation: none;
+  vertical-align: middle;
+}
+.igc-preview .igd-badge::part(base) {
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.igc-preview .igd-badge.preview {
+  --background-color: var(--igd-preview-bg);
+  --text-color: var(--igd-preview-color);
+  --border-color: var(--igd-preview-border);
+}
+.igc-preview .igd-badge.new {
+  --background-color: var(--igd-new-bg);
+  --text-color: var(--igd-new-color);
+  --border-color: var(--igd-new-border);
+}
+.igc-preview .igd-badge.updated {
+  --background-color: var(--igd-updated-bg);
+  --text-color: var(--igd-updated-color);
+  --border-color: var(--igd-updated-border);
+}
+.igc-preview .igd-badge.premium {
+  --background-color: var(--igd-premium-bg);
+  --text-color: var(--igd-premium-color);
+  --border-color: var(--igd-premium-border);
+}
+.igc-preview .igd-badge.opensource {
+  --background-color: var(--igd-opensource-bg);
+  --text-color: var(--igd-opensource-color);
+  --border-color: var(--igd-opensource-border);
+}
+
+/* --- DocsAside ------------------------------------------------------------ */
+.igc-preview .igd-aside {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  row-gap: 4px;
+  column-gap: 16px;
+  border-inline-start: 4px solid transparent;
+  padding: 16px;
+}
+.igc-preview .igd-aside__icon {
+  grid-column: 1;
+  grid-row: 1;
+  --size: 20px;
+}
+.igc-preview .igd-aside__title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  font-weight: 700;
+}
+.igc-preview .igd-aside__content {
+  grid-column: 2;
+  grid-row: 2;
+}
+.igc-preview .igd-aside--info {
+  background: var(--igd-aside-info-bg);
+  border-inline-start-color: var(--igd-aside-info-border);
+}
+.igc-preview .igd-aside--info .igd-aside__title,
+.igc-preview .igd-aside--info .igd-aside__icon {
+  color: var(--igd-aside-info-title);
+}
+.igc-preview .igd-aside--info .igd-aside__content {
+  color: var(--igd-aside-info-content);
+}
+.igc-preview .igd-aside--warning {
+  background: var(--igd-aside-warning-bg);
+  border-inline-start-color: var(--igd-aside-warning-border);
+}
+.igc-preview .igd-aside--warning .igd-aside__title,
+.igc-preview .igd-aside--warning .igd-aside__icon {
+  color: var(--igd-aside-warning-title);
+}
+.igc-preview .igd-aside--warning .igd-aside__content {
+  color: var(--igd-aside-warning-content);
+}
+.igc-preview .igd-aside--note {
+  background: var(--igd-aside-note-bg);
+  border-inline-start-color: var(--igd-aside-note-border);
+}
+.igc-preview .igd-aside--note .igd-aside__title,
+.igc-preview .igd-aside--note .igd-aside__icon {
+  color: var(--igd-aside-note-title);
+}
+.igc-preview .igd-aside--note .igd-aside__content {
+  color: var(--igd-aside-note-content);
+}
+
+/* --- PlatformBlock -------------------------------------------------------- */
+.igc-preview .igd-platform-block {
+  border-left: 3px solid #6366f1;
+  padding-left: 1rem;
+}
+
+/* --- Rating / progress / chips ------------------------------------------- */
+.igc-preview .igd-rating,
+.igc-preview .igd-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.igc-preview .igd-rating__label,
+.igc-preview .igd-progress__label {
+  color: var(--igd-preview-muted);
+  white-space: nowrap;
+}
+.igc-preview .igd-progress igc-linear-progress {
+  flex: 1;
+}
+
+/* --- AuthorCard ----------------------------------------------------------- */
+.igc-preview .igd-author {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.igc-preview .igd-author__name {
+  display: block;
+  font-weight: 700;
+}
+.igc-preview .igd-author__role {
+  display: block;
+  color: var(--igd-preview-muted);
+  font-size: 0.9rem;
+}
+.igc-preview .igd-author__bio {
+  margin-top: 0.35rem;
+}
+.igc-preview .igd-author__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Card ----------------------------------------------------------------- */
+.igc-preview .igd-card {
+  max-width: 32rem;
+}
+.igc-preview .igd-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* --- FAQ / Tabs ----------------------------------------------------------- */
+.igc-preview .igd-tab__content {
+  padding: 0.5rem 0;
+}
+
+/* The shadow templates of the slotting components contain whitespace text
+   nodes around their <slot>s. Those inherit the page line-height and show up as
+   empty line boxes, so collapse line-height on the hosts and restore it on the
+   light-DOM content we actually slot in. */
+.igc-preview .igd-faq,
+.igc-preview .igd-card,
+.igc-preview .igd-card igc-card-header,
+.igc-preview .igd-card igc-card-content,
+.igc-preview .igd-card igc-card-actions {
+  line-height: 0;
+}
+.igc-preview .igd-faq > *,
+.igc-preview .igd-card igc-card-header > *,
+.igc-preview .igd-card igc-button,
+.igc-preview .igd-card__body {
+  line-height: 1.55;
+}
+
+/* igc-chip is a block-level flex host — keep it inline within prose. */
+.igc-preview .igd-chip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* --- Columns -------------------------------------------------------------- */
+.igc-preview .igd-column {
+  min-width: 0;
+}
+/* A dashed cell edge so authors can see where each column begins and ends. */
+.igc-preview__column {
+  border: 1px dashed var(--igd-preview-border-color);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+}
+
+/* --- Figure --------------------------------------------------------------- */
+.igc-preview .igd-figure {
+  margin: 0;
+}
+.igc-preview .igd-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.4rem;
+}
+.igc-preview .igd-figure figcaption {
+  color: var(--igd-preview-muted);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+.igc-preview .igd-figure--center {
+  margin-inline: auto;
+}
+.igc-preview .igd-figure--center figcaption {
+  text-align: center;
+}
+.igc-preview .igd-figure--left {
+  margin-inline: 0 auto;
+}
+.igc-preview .igd-figure--right {
+  margin-inline: auto 0;
+}
+.igc-preview .igd-figure--right figcaption {
+  text-align: right;
+}
+
+/* --- ApiRef / ApiLink / Sample -------------------------------------------- */
+.igc-preview .igd-api-ref {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.igc-preview code {
+  background: var(--igd-preview-code-bg);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.igc-preview .igd-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.igc-preview .igd-sample__src {
+  color: var(--igd-preview-muted);
+  font-size: 0.8rem;
+  word-break: break-all;
+}

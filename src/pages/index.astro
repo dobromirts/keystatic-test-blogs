@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Keystatic + Astro POC">
+  <h1>Keystatic + Astro POC</h1>
+  <p class="lead">
+    A proof of concept showing a Git-based CMS managing blog content that mixes
+    custom Astro components and Ignite UI web components.
+  </p>
+  <ul>
+    <li><a href="/blog">Browse the blog</a></li>
+    <li><a href="/keystatic">Open the Keystatic Admin UI</a> (block editor with custom components)</li>
+  </ul>
+  <p>
+    Custom components available in the editor: <code>Badge</code>,
+    <code>DocsAside</code>, <code>PlatformBlock</code>, <code>IgcRating</code>,
+    <code>ProductCard</code>.
+  </p>
+</BaseLayout>

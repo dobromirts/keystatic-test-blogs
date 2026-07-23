@@ -1,0 +1,20 @@
+---
+/**
+ * Tab set backed by `igc-tabs`. Children must be <Tab> elements — Keystatic
+ * enforces this via a `repeating` content component.
+ */
+interface Props {
+  alignment?: 'start' | 'center' | 'end' | 'justify';
+}
+
+const { alignment = 'start' } = Astro.props;
+---
+
+<igc-tabs class="igd-tabs" alignment={alignment}>
+  <slot />
+</igc-tabs>
+
+<script>
+  import { defineComponents, IgcTabComponent, IgcTabsComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcTabsComponent, IgcTabComponent);
+</script>

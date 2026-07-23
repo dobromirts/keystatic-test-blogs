@@ -1,0 +1,13 @@
+---
+/** A single panel inside <Tabs>, backed by `igc-tab`. */
+interface Props {
+  label?: string;
+  selected?: boolean;
+}
+
+const { label = '', selected = false } = Astro.props;
+---
+
+<igc-tab label={label} selected={selected ? '' : undefined}>
+  <div class="igd-tab__content"><slot /></div>
+</igc-tab>

@@ -1,0 +1,73 @@
+---
+title: Building docs with Ignite UI Web Components
+description: A demo post authored through the CMS, mixing custom components and Ignite UI web components.
+publishDate: 2026-07-20
+draft: false
+seo:
+  title: Building docs with Ignite UI
+  description: Demo of custom MDX components and Ignite UI web components in a CMS.
+  ogImage: ''
+  noindex: false
+---
+
+Welcome! This post mixes prose with **custom components** inserted from the CMS —
+no raw MDX required. Every component below also has a live preview in the
+Keystatic block editor.
+
+<AuthorCard name="Jane Doe" role="Developer Advocate" shape="circle" tags="Web Components, Docs">
+  Writes about component libraries and design systems.
+</AuthorCard>
+
+<DocsAside type="info" title="Heads up">
+  This callout is a custom Astro component (`DocsAside`), inserted from the CMS block menu.
+</DocsAside>
+
+Status badges render via the Ignite UI `igc-badge` element: <Badge variant="new" /> and <Badge variant="premium" />.
+Feature flags read nicely as chips too — <Chip label="Beta" variant="warning" /> or <Chip label="Stable" variant="success" />.
+
+<PlatformBlock for="WebComponents">
+  This paragraph only shows for the **Web Components** platform (set in `src/middleware.ts`).
+</PlatformBlock>
+
+<Divider type="solid" />
+
+## Ignite UI Web Components
+
+<IgcRating label="Developer happiness" value={4} max={5} />
+
+<ProgressMeter label="Component coverage" value={82} max={100} type="linear" variant="success" striped={false} />
+
+<ProductCard heading="Ignite UI" subtitle="90+ Web Components" cta="Get started" href="https://www.infragistics.com/products/ignite-ui-web-components">
+  Build fast, data-rich apps with the Ignite UI web components library.
+</ProductCard>
+
+<Tabs alignment="start">
+  <Tab label="Install" selected={true}>
+    Run `npm install igniteui-webcomponents` and register the elements you need.
+  </Tab>
+  <Tab label="Theme" selected={false}>
+    Import one of the theme stylesheets from `igniteui-webcomponents/themes`.
+  </Tab>
+</Tabs>
+
+## FAQ
+
+<Faq question="Do I need a framework?" hint="Short answer: no" open={false}>
+  The library ships standards-based custom elements, so it works with any framework — or none.
+</Faq>
+
+<Faq question="How are components registered?" open={false}>
+  Each wrapper calls `defineComponents(...)` in a client-side script, so nothing runs during SSR.
+</Faq>
+
+<Divider type="dashed" middle={true} />
+
+## Live sample
+
+<Sample src="/inputs/rating/basic" height={400} alt="Rating Example" />
+
+## API references
+
+See <ApiLink type="Rating" member="value" /> for the bound value.
+
+<ApiRef types={["Rating"]} kind="class" pkg="core" />

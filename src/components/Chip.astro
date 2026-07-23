@@ -1,0 +1,19 @@
+---
+/** Inline status pill backed by `igc-chip` (igniteui-webcomponents). */
+interface Props {
+  label?: string;
+  variant?: 'primary' | 'info' | 'success' | 'warning' | 'danger';
+  selected?: boolean;
+}
+
+const { label = '', variant = 'primary', selected = false } = Astro.props;
+---
+
+<igc-chip class="igd-chip" variant={variant} selected={selected ? '' : undefined}>
+  <slot>{label}</slot>
+</igc-chip>
+
+<script>
+  import { defineComponents, IgcChipComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcChipComponent);
+</script>

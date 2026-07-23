@@ -1,0 +1,52 @@
+---
+/**
+ * Product/feature card built from the real `igc-card` family
+ * (igc-card, igc-card-header, igc-card-content, igc-card-actions) + `igc-button`.
+ */
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  cta?: string;
+  href?: string;
+  elevated?: boolean;
+}
+
+const {
+  heading = 'Ignite UI',
+  subtitle = 'Web Components',
+  cta = 'Learn more',
+  href = '#',
+  elevated = true,
+} = Astro.props;
+---
+
+<igc-card class="igd-card" elevated={elevated ? '' : undefined}>
+  <igc-card-header>
+    <h3 slot="title">{heading}</h3>
+    <span slot="subtitle">{subtitle}</span>
+  </igc-card-header>
+  <igc-card-content>
+    <div class="igd-card__body"><slot /></div>
+  </igc-card-content>
+  <igc-card-actions>
+    <igc-button slot="start" href={href} variant="contained">{cta}</igc-button>
+  </igc-card-actions>
+</igc-card>
+
+<script>
+  import {
+    defineComponents,
+    IgcButtonComponent,
+    IgcCardActionsComponent,
+    IgcCardComponent,
+    IgcCardContentComponent,
+    IgcCardHeaderComponent,
+  } from 'igniteui-webcomponents';
+  defineComponents(
+    IgcCardComponent,
+    IgcCardHeaderComponent,
+    IgcCardContentComponent,
+    IgcCardActionsComponent,
+    IgcButtonComponent,
+  );
+</script>

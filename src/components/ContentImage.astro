@@ -1,0 +1,37 @@
+---
+/**
+ * Replaces the plain `<img>` that markdown images compile to.
+ *
+ * Keystatic's built-in image button emits `![alt](/uploads/…)`, which MDX turns
+ * into a bare `<img src alt>` — no dimensions, so the browser can't reserve
+ * space and the page shifts as images load. Mapping `img` in the component map
+ * (see mdx-components.ts) means every native image gets the real pixel size read
+ * off the file at build time, plus lazy loading, with no change to how authors
+ * write content.
+ *
+ * Authors still can't choose a display width here — the built-in image field has
+ * only alt/title. Use the `Figure` block when the width matters.
+ */
+import { getPublicImageSize } from '../lib/image-size';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  title?: string;
+}
+
+const { src = '', alt = '', title } = Astro.props;
+
+const intrinsic = await getPublicImageSize(src);
+---
+
+<img
+  class="igd-content-image"
+  src={src}
+  alt={alt}
+  title={title}
+  width={intrinsic?.width}
+  height={intrinsic?.height}
+  loading="lazy"
+  decoding="async"
+/>

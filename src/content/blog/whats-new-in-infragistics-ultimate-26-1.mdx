@@ -1,0 +1,141 @@
+---
+title: What's New in Infragistics Ultimate 26.1
+description: >-
+  Infragistics Ultimate 26.1 ships a complete AI toolchain - Agent Skills, the
+  Ignite UI CLI MCP server, and the Theming MCP server - across Angular, React,
+  Web Components, and Blazor. The release also introduces Grid Lite, a free
+  MIT-licensed open-source data grid, grid scroll performance gains of up to
+  150% FPS at 100k rows, PDF export for every grid family, a new Intl-based i18n
+  engine, and new components including IgbQueryBuilder.
+publishDate: 2026-06-11
+updatedDate: 2026-06-17
+draft: false
+author: Radoslav Mirchev
+authorUrl: https://www.infragistics.com/blogs/author/rmirchev
+heroImage: /uploads/whats-new-in-infragistics-ultimate-26-1/heroImage.gif
+section: Infragistics Ultimate
+tags:
+  - 26-1
+  - agent-skills
+  - angular
+  - blazor
+  - cli
+  - grid-lite
+  - ignite-ui
+  - infragistics-ultimate
+  - MCP
+  - react
+  - web-components
+  - whats-new
+relatedPosts: []
+seo:
+  title: What's New in Infragistics Ultimate 26.1 - Infragistics Blogs
+  noindex: false
+  release:
+    discriminant: true
+    value:
+      product: Infragistics Ultimate
+      version: '26.1'
+      releaseDate: 2026-06-11
+      frameworks:
+        - Angular
+        - React
+        - Web Components
+        - Blazor
+      packageManager: npm
+      packageName: igniteui-angular
+      installCommand: npm install igniteui-angular@26.1
+      changelogUrl: https://www.infragistics.com/products/ignite-ui-angular/changelog
+      docsUrl: https://www.infragistics.com/ai-assisted-app-development
+      newComponents:
+        - IgbQueryBuilder
+      newFeatures:
+        - AgentSkills
+        - IgniteUICLIMCPServer
+        - ThemingMCPServer
+        - GridLite
+        - GridPdfExport
+        - IntlBasedI18n
+        - DockManager21
+      breakingChanges: false
+      minFrameworkVersion: Angular 18+
+      tags:
+        - ignite-ui
+        - infragistics-ultimate
+        - mcp
+        - agent-skills
+---
+## One AI-Assisted Development Toolchain
+
+<DocsAside type="info" title="At a glance">
+  26.1 is an AI-toolchain release: Agent Skills, two MCP servers, and a free
+  open-source grid — across all four frameworks.
+</DocsAside>
+
+Agent Skills, the Ignite UI CLI MCP server and the Theming MCP server now work
+together across <Chip label="Angular" variant="info" /> <Chip label="React" variant="info" />
+<Chip label="Web Components" variant="info" /> and <Chip label="Blazor" variant="info" />.
+
+<Columns layout="67-33" align="start">
+  <Column>
+    ### Agent Skills
+
+    Task-scoped instructions your assistant loads on demand, so it writes code
+    against the real component API instead of guessing.
+  </Column>
+
+  <Column>
+    <Figure source={{"discriminant":"existing","value":"/uploads/dwad/pack-sdk-backend-project.png"}} size="large" align="center" />
+  </Column>
+
+  <Column>
+    <Badge variant="new" />
+  </Column>
+</Columns>
+
+## Redesigned Documentation and llms.txt
+
+The documentation site has been rebuilt, and every topic is now published in an
+`llms.txt` form that assistants can ingest directly.
+
+## Grid Lite: A Free, Open-Source Data Grid
+
+<ProductCard heading="Grid Lite" subtitle="MIT licensed" cta="Get started" href="https://www.infragistics.com/products/ignite-ui">
+  A free, MIT-licensed data grid with sorting, filtering, paging and virtualised
+  scrolling — no license key required.
+</ProductCard>
+
+## Grid Performance
+
+Scroll performance improved by up to **150% FPS at 100,000 rows**.
+
+<ProgressMeter label="Scroll FPS improvement" value={150} max={150} type="linear" variant="success" striped={false} />
+
+## Grid PDF Export
+
+Every grid family — Grid, Tree Grid, Hierarchical Grid and Pivot Grid — now
+exports to PDF.
+
+## Intl-Based i18n
+
+A new internationalisation engine built on the platform `Intl` APIs replaces the
+previous localisation layer.
+
+## Frequently Asked Questions
+
+<Faq question="Is Grid Lite really free?" hint="Yes — MIT licensed" open={false}>
+  Grid Lite is published under the MIT license with no license key.
+</Faq>
+
+<Faq question="Do the MCP servers work with any assistant?" open={false}>
+  They speak the Model Context Protocol, so any MCP-capable client can use them.
+</Faq>
+
+## A Closing Thought
+
+26.1 is about making the toolchain itself AI-aware, so the assistant your team
+already uses can write correct Ignite UI code on the first try.
+
+## Additional Resources
+
+<ApiRef types={["QueryBuilder"]} kind="class" pkg="core" />

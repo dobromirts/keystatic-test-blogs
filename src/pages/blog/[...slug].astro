@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogHero from '../../components/BlogHero.astro';
+import PostToc from '../../components/PostToc.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { components } from '../../components/mdx-components';
+import { readingTimeMinutes } from '../../lib/reading-time';
+
+export async function getStaticPaths() {
+  // One path per non-draft post; the slug is the entry id (its filename).
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const seo = post.data.seo ?? {};
+// fields.conditional stores { discriminant, value } — only emit when enabled.
+const release = seo.release?.discriminant ? seo.release.value : null;
+const readingTime = readingTimeMinutes(post.body);
+---
+
+<BaseLayout
+  title={seo.title ?? post.data.title}
+  description={seo.description ?? post.data.description}
+  ogImage={seo.ogImage ?? post.data.heroImage}
+  canonicalUrl={seo.canonicalUrl}
+  noindex={seo.noindex}
+  article={{
+    author: post.data.author,
+    section: post.data.section,
+    tags: post.data.tags,
+    publishDate: post.data.publishDate,
+    updatedDate: post.data.updatedDate,
+    readingTime,
+  }}
+  release={release}
+  fullWidth
+>
+  <BlogHero
+    title={post.data.title}
+    description={post.data.description}
+    section={post.data.section}
+    author={post.data.author}
+    authorUrl={post.data.authorUrl}
+    authorAvatar={post.data.authorAvatar}
+    publishDate={post.data.publishDate}
+    updatedDate={post.data.updatedDate}
+    readingTime={readingTime}
+    image={post.data.heroImage}
+  />
+
+  <div class="igd-post-layout">
+    <article class="prose igd-post-body">
+      <Content components={components} />
+    </article>
+    <aside class="igd-post-aside">
+      <PostToc headings={headings} />
+    </aside>
+  </div>
+
+  <div class="igd-post-footer">
+    <RelatedArticles current={post} />
+  </div>
+</BaseLayout>

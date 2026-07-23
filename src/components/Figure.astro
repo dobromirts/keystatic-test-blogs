@@ -1,0 +1,70 @@
+---
+/**
+ * An image an author can actually size, align and caption from the CMS.
+ *
+ * Keystatic's built-in image button emits a bare `![alt](src)`, which renders as
+ * an `<img>` with no dimensions — the browser can't reserve space, so the page
+ * shifts as images load (CLS). This reads the real pixel size off the uploaded
+ * file at build time and emits it as the intrinsic `width`/`height`, while the
+ * chosen preset only controls the *displayed* width.
+ */
+import { getPublicImageSize } from '../lib/image-size';
+
+type Size = 'small' | 'medium' | 'large' | 'full';
+type Align = 'left' | 'center' | 'right';
+
+/** Serialised `fields.conditional`: an existing path, or an uploaded file's path. */
+type Source = { discriminant: 'existing' | 'upload'; value: string | null };
+
+interface Props {
+  /** Set when the block was authored before the upload/existing choice existed. */
+  src?: string;
+  source?: Source;
+  alt?: string;
+  size?: Size;
+  /** Explicit px width; overrides `size` when set. */
+  customWidth?: number | null;
+  align?: Align;
+  caption?: string;
+}
+
+const {
+  src: legacySrc = '',
+  source,
+  alt = '',
+  size = 'large',
+  customWidth,
+  align = 'center',
+  caption = '',
+} = Astro.props;
+
+// Both branches of the conditional end up as a public path.
+const src = source?.value ?? legacySrc;
+
+/** Display widths, mirroring the presets offered in the CMS. */
+const MAX_WIDTH: Record<Size, string> = {
+  small: '320px',
+  medium: '640px',
+  large: '960px',
+  full: '100%',
+};
+
+const maxWidth = customWidth ? `${customWidth}px` : MAX_WIDTH[size];
+const intrinsic = await getPublicImageSize(src);
+---
+
+{
+  src && (
+    <figure class:list={['igd-figure', `igd-figure--${align}`]} style={`max-width:${maxWidth}`}>
+      <img
+        src={src}
+        alt={alt}
+        width={intrinsic?.width}
+        height={intrinsic?.height}
+        loading="lazy"
+        decoding="async"
+      />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  )
+}

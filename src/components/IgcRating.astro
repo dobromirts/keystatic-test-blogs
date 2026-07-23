@@ -1,0 +1,19 @@
+---
+/** Star rating backed by `igc-rating` (igniteui-webcomponents). */
+interface Props {
+  label?: string;
+  value?: number | string;
+  max?: number | string;
+}
+
+const { label = 'Rating', value = 3, max = 5 } = Astro.props;
+---
+
+<div class="igd-rating">
+  <igc-rating value={value} max={max} label={label}></igc-rating>
+</div>
+
+<script>
+  import { defineComponents, IgcRatingComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcRatingComponent);
+</script>

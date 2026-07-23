@@ -1,0 +1,53 @@
+---
+/** Progress indicator backed by `igc-linear-progress` / `igc-circular-progress`. */
+interface Props {
+  label?: string;
+  value?: number | string;
+  max?: number | string;
+  type?: 'linear' | 'circular';
+  variant?: 'primary' | 'info' | 'success' | 'warning' | 'danger';
+  striped?: boolean;
+  indeterminate?: boolean;
+}
+
+const {
+  label = '',
+  value = 50,
+  max = 100,
+  type = 'linear',
+  variant = 'primary',
+  striped = false,
+  indeterminate = false,
+} = Astro.props;
+---
+
+<div class="igd-progress">
+  {label && <span class="igd-progress__label">{label}</span>}
+  {
+    type === 'circular' ? (
+      <igc-circular-progress
+        value={value}
+        max={max}
+        variant={variant}
+        indeterminate={indeterminate ? '' : undefined}
+      />
+    ) : (
+      <igc-linear-progress
+        value={value}
+        max={max}
+        variant={variant}
+        striped={striped ? '' : undefined}
+        indeterminate={indeterminate ? '' : undefined}
+      />
+    )
+  }
+</div>
+
+<script>
+  import {
+    defineComponents,
+    IgcCircularProgressComponent,
+    IgcLinearProgressComponent,
+  } from 'igniteui-webcomponents';
+  defineComponents(IgcLinearProgressComponent, IgcCircularProgressComponent);
+</script>

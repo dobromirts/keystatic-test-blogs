@@ -1,0 +1,16 @@
+---
+/** Section separator backed by `igc-divider` (igniteui-webcomponents). */
+interface Props {
+  type?: 'solid' | 'dashed';
+  middle?: boolean;
+}
+
+const { type = 'solid', middle = false } = Astro.props;
+---
+
+<igc-divider class="igd-divider" type={type} middle={middle ? '' : undefined}></igc-divider>
+
+<script>
+  import { defineComponents, IgcDividerComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcDividerComponent);
+</script>

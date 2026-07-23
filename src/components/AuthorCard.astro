@@ -1,0 +1,50 @@
+---
+/** Author byline backed by `igc-avatar` + `igc-chip` (igniteui-webcomponents). */
+interface Props {
+  name?: string;
+  role?: string;
+  initials?: string;
+  src?: string;
+  shape?: 'circle' | 'rounded' | 'square';
+  tags?: string;
+}
+
+const { name = '', role = '', initials, src, shape = 'circle', tags = '' } = Astro.props;
+
+const tagList = tags
+  .split(',')
+  .map((t) => t.trim())
+  .filter(Boolean);
+// Fall back to the author's initials when no avatar image is supplied.
+const resolvedInitials =
+  initials ??
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+---
+
+<div class="igd-author">
+  <igc-avatar shape={shape} src={src} initials={src ? undefined : resolvedInitials} alt={name}></igc-avatar>
+  <div class="igd-author__body">
+    <span class="igd-author__name">{name}</span>
+    {role && <span class="igd-author__role">{role}</span>}
+    <div class="igd-author__bio"><slot /></div>
+    {
+      tagList.length > 0 && (
+        <div class="igd-author__tags">
+          {tagList.map((tag) => (
+            <igc-chip variant="info">{tag}</igc-chip>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import { defineComponents, IgcAvatarComponent, IgcChipComponent } from 'igniteui-webcomponents';
+  defineComponents(IgcAvatarComponent, IgcChipComponent);
+</script>

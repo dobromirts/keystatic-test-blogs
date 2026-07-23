@@ -1,0 +1,236 @@
+---
+title: Ignite UI CLI 15 - MCP Server, ai-config & Blazor Scaffolding
+description: >-
+  Ignite UI CLI 15 (releases 15.0.0 through 15.4.1) turns the CLI into the setup
+  layer of the Ignite UI AI-assisted development toolchain: the CLI MCP server,
+  the ai-config command, Blazor project scaffolding, and Angular templates
+  modernized on signals and Angular 22.
+publishDate: 2026-06-26
+updatedDate: 2026-06-26
+draft: false
+author: Infragistics
+authorUrl: https://www.infragistics.com/blogs/author/infragistics
+heroImage: /uploads/ignite-ui-cli-15/hero.png
+section: Ignite UI CLI
+tags:
+  - cli
+  - mcp
+  - agent-skills
+  - ai-assisted-development
+  - angular
+  - react
+  - web-components
+  - blazor
+  - scaffolding
+relatedPosts:
+  - whats-new-in-infragistics-ultimate-26-1
+seo:
+  title: Ignite UI CLI 15 - MCP Server, ai-config & Blazor Scaffolding
+  description: >-
+    Ignite UI CLI 15 ships the Ignite UI CLI MCP server, the ai-config command,
+    and Blazor project scaffolding. See what is new in 15.0-15.4 and how to
+    upgrade.
+  ogImage: /uploads/ignite-ui-cli-15/hero.png
+  noindex: false
+  release:
+    discriminant: true
+    value:
+      product: Ignite UI CLI
+      version: "15.4.1"
+      releaseLine: 15.0.0-15.4.1
+      releaseDate: 2026-06-26
+      frameworks:
+        - Angular
+        - React
+        - Web Components
+        - Blazor
+      packageManager: npm
+      packageName: igniteui-cli
+      installCommand: npm install -g igniteui-cli@15.4.1
+      changelogUrl: https://github.com/IgniteUI/igniteui-cli/releases
+      docsUrl: https://www.infragistics.com/ai-assisted-app-development
+      newComponents: []
+      newFeatures:
+        - IgniteUICLIMCPServer
+        - AiConfigCommand
+        - BlazorProjectScaffolding
+        - EmptyIgbProjectTemplate
+        - SideNavMiniTemplate
+        - AngularTemplateModernization
+        - Angular22Templates
+      breakingChanges: true
+      breakingChangeSummary: >-
+        Legacy project types removed (igx-ts-legacy, ig-ts, igr-es6); default
+        framework in the step-by-step guide changed from jQuery to Angular.
+      minFrameworkVersion: Node.js - verify the requirement in the repository README
+      tags:
+        - cli
+        - mcp
+        - agent-skills
+        - ai-assisted-development
+        - angular
+---
+
+Ignite UI CLI 15 is now available, covering feature releases 15.0.0 (April 2026)
+through 15.4.1 (June 2026) <Badge variant="new" />. This release line turns the
+CLI into the setup layer of the Ignite UI AI-assisted development toolchain,
+alongside the broader Infragistics Ultimate 26.1 release.
+
+Supported across <Chip label="Angular" variant="info" /> <Chip label="React" variant="info" /> <Chip label="Web Components" variant="info" /> and <Chip label="Blazor" variant="info" />.
+
+<DocsAside type="warning" title="Breaking changes in 15.0.0">
+  Legacy project types are removed - `igx-ts-legacy`, `ig-ts` and `igr-es6`. See
+  the migration notes at the end of this post.
+</DocsAside>
+
+## Ignite UI CLI MCP Server
+
+CLI 15.0.0 introduces the Ignite UI CLI MCP server, a Model Context Protocol
+server that gives AI coding assistants grounded access to Ignite UI
+documentation and API reference. It exposes six tools - `list_components`,
+`get_doc`, `search_docs`, `get_api_reference`, `search_api` and
+`get_project_setup_guide`.
+
+<Columns layout="50-50" align="stretch">
+  <Column>
+    ### Remote mode
+
+    Queries the live documentation backend, so answers track the latest
+    published docs without a local index.
+  </Column>
+
+  <Column>
+    ### Local mode
+
+    Ships a bundled SQLite database with full-text search, for offline or
+    air-gapped environments.
+  </Column>
+</Columns>
+
+The server exists to close a measured gap. In the paired benchmark study,
+assistants without Ignite UI tooling ignored the library entirely in three of
+seven scenarios, while the grounded runs scored full marks.
+
+<ProgressMeter label="Library compliance - without tooling" value={0} max={5} type="linear" variant="danger" striped={false} />
+
+<ProgressMeter label="Library compliance - with MCP and Agent Skills" value={5} max={5} type="linear" variant="success" striped={false} />
+
+<Figure source={{ discriminant: "existing", value: "/uploads/ignite-ui-cli-15/mcp-server.gif" }} alt="The Ignite UI CLI MCP server answering a documentation query" size="large" align="center" caption="Documentation and API lookup, served straight into the assistant." />
+
+```shell
+# Launch the Ignite UI CLI MCP server
+npx -y igniteui-cli mcp
+
+# Or, with the CLI installed globally
+ig mcp
+```
+
+<Divider type="solid" />
+
+## One-Command AI Configuration
+
+The `ai-config` command (15.1.0) configures AI assistance for an existing
+project in one command: it copies Agent Skills from the installed Ignite UI
+package and writes CLI MCP and Theming MCP server entries to `.vscode/mcp.json`.
+
+<Tabs alignment="start">
+  <Tab label="Auto-detect" selected={true}>
+    Framework is detected from `package.json`, `.csproj` or project
+    configuration.
+
+    ```shell
+    npx igniteui-cli ai-config
+    ```
+  </Tab>
+
+  <Tab label="Explicit framework" selected={false}>
+    Blazor has been supported since 15.2.0.
+
+    ```shell
+    npx igniteui-cli ai-config --framework blazor
+    ```
+  </Tab>
+</Tabs>
+
+<DocsAside type="info" title="Configured, not started">
+  The servers are configured rather than launched. You start each one in your AI
+  client - Claude Code is the exception, starting servers automatically on first
+  tool invocation.
+</DocsAside>
+
+## Blazor Project Scaffolding and Angular 22
+
+CLI 15.4.0 adds Blazor project creation to the `new` command and introduces the
+EmptyIgbProject template for scaffolding Blazor Web Apps directly from the .NET
+CLI, with bootstrap, material, fluent and indigo themes.
+
+```shell
+# Scaffold a Blazor Web App with the EmptyIgbProject template
+dotnet new igb-blazor
+```
+
+The same release updates `igniteui-angular` and `@angular/core` to ~22.0.0
+across CLI templates and schematics, so new Angular scaffolds land on Angular 22.
+
+## Modernized Project Templates
+
+CLI 15.0.0 rewrites all 34 Angular template files to current Angular patterns:
+signal-based `viewChild()` and `output()`, `inject()` instead of constructor
+injection, built-in `@if` / `@for` / `@switch` control flow, and standalone
+components with provider functions. Karma/Jasmine is replaced with Vitest and
+Playwright.
+
+<PlatformBlock for="WebComponents">
+  React gains 30 component templates to match Web Components coverage (15.0.0),
+  and 15.3.0 adds a side-nav-mini template for Angular, React and Web
+  Components.
+</PlatformBlock>
+
+## More in These Releases
+
+- Grid component type selection for React (tree, hierarchical, pivot) during project creation (15.4.0)
+- Improved `ai-config` output: reports how the framework was detected and which Agent Skills source is used (15.2.2)
+- Template package references updated to `igniteui-angular` ~21.2.5, `igniteui-react` ~19.7.0, `igniteui-webcomponents` ~7.2.0 (15.2.2)
+- Cleaner CLI error handling: validation errors and unknown commands print help instead of stack traces
+- `ng add igniteui-angular` fix: default fonts, Material icons and `provideAnimations` correctly added (15.4.1)
+
+## Breaking Changes and Migration
+
+<Faq question="Legacy project types removed (15.0.0)" hint="igx-ts-legacy, ig-ts, igr-es6" open={true}>
+  These project types are no longer available for scaffolding - use `igx-ts` for
+  Angular and `igr-ts` for React. No action is needed for existing projects; the
+  removal affects new scaffolding only.
+</Faq>
+
+<Faq question="Default framework changed (15.0.0)" hint="jQuery to Angular" open={false}>
+  The step-by-step interactive guide now defaults to Angular. Select your
+  framework explicitly if you relied on the previous default.
+</Faq>
+
+## Install Ignite UI CLI 15
+
+<ProductCard heading="Ignite UI CLI 15.4.1" subtitle="npm install -g igniteui-cli@15.4.1" cta="Get started" href="https://www.infragistics.com/ai-assisted-app-development">
+  Scaffold a project, run `ai-config`, and start the MCP server in your AI client
+  to work against grounded Ignite UI documentation.
+</ProductCard>
+
+```shell
+# Install globally
+npm install -g igniteui-cli@15.4.1
+
+# Or run on demand without installing
+npx igniteui-cli@15.4.1 --help
+```
+
+## Additional Resources
+
+See <ApiLink type="Rating" member="value" /> for an example of the API reference
+links the MCP server resolves.
+
+<ApiRef types={["QueryBuilder"]} kind="class" pkg="core" />
+
+<Divider type="dashed" middle={true} />
+
+<AuthorCard name="Infragistics" role="Ignite UI team" shape="circle" tags="CLI, MCP, Agent Skills">
+  We build the Ignite UI component libraries and the tooling around them.
+</AuthorCard>

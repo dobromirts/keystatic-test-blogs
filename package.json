@@ -1,0 +1,31 @@
+{
+  "name": "keystatic-astro-poc",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.0",
+    "@astrojs/node": "^9.2.1",
+    "@astrojs/react": "^4.3.0",
+    "@astrojs/vercel": "^8.2.11",
+    "@keystatic/astro": "^5.0.6",
+    "@keystatic/core": "^0.5.47",
+    "astro": "^5.13.0",
+    "igniteui-astro-components": "^0.0.27",
+    "igniteui-webcomponents": "^7.2.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "igniteui-theming": "^27.4.0",
+    "sass": "^1.101.3"
+  }
+}
